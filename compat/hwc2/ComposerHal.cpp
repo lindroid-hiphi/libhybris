@@ -18,24 +18,17 @@
 #define LOG_TAG "HwcComposer"
 #define ATRACE_TAG ATRACE_TAG_GRAPHICS
 
-#if ANDROID_VERSION_MAJOR >= 13
-#include "AidlComposerHal.h"
-#endif
-#include "HidlComposerHal.h"
+#include "LindroidComposerHal.h"
 
 namespace android {
 namespace Hwc2 {
 
 Composer::~Composer() = default;
 
-std::unique_ptr<Composer> Composer::create(const std::string& serviceName) {
-#if ANDROID_VERSION_MAJOR >= 13
-    if (AidlComposer::isDeclared(serviceName)) {
-        return std::make_unique<AidlComposer>(serviceName);
-    }
-#endif
-    return std::make_unique<HidlComposer>(serviceName);
+std::unique_ptr<Composer> Composer::create(const std::string& /*serviceName*/) {
+    return std::make_unique<LindroidComposer>();
 }
 
 } // namespace Hwc2
 } // namespace android
+

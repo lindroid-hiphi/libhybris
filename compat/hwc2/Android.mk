@@ -18,8 +18,7 @@ LOCAL_PATH:= $(call my-dir)
 
 include $(CLEAR_VARS)
 LOCAL_MODULE := libhwc2_compat_layer
-LOCAL_SRC_FILES := HWC2.cpp HidlComposerHal.cpp ComposerHal.cpp hwc2_compatibility_layer.cpp
-
+LOCAL_SRC_FILES := HWC2.cpp HidlComposerHal.cpp ComposerHal.cpp LindroidComposerHal.cpp hwc2_compatibility_layer.cpp
 LOCAL_C_INCLUDES := $(LOCAL_PATH)/../../hybris/include
 
 ifeq ($(shell test $(ANDROID_VERSION_MAJOR) -ge 9 && echo true),true)
@@ -36,8 +35,6 @@ LOCAL_SHARED_LIBRARIES := \
     android.frameworks.vr.composer@1.0 \
     android.hardware.graphics.allocator@2.0 \
     android.hardware.graphics.composer@2.1 \
-    android.hardware.configstore@1.0 \
-    android.hardware.configstore-utils \
     libcutils \
     liblog \
     libfmq \
@@ -55,6 +52,9 @@ LOCAL_SHARED_LIBRARIES := \
     libsync \
     libbase
 
+LOCAL_SHARED_LIBRARIES += \
+    vendor.lindroid.composer-ndk
+    
 LOCAL_EXPORT_SHARED_LIBRARY_HEADERS := \
     android.hardware.graphics.allocator@2.0 \
     android.hardware.graphics.composer@2.1 \
@@ -123,11 +123,10 @@ LOCAL_SHARED_LIBRARIES += \
     android.hardware.graphics.composer3-V1-ndk
 endif
 
-ifeq ($(shell test $(ANDROID_VERSION_MAJOR) -ge 14 && echo true),true)
 LOCAL_SHARED_LIBRARIES += \
-    android.hardware.graphics.composer3-V4-ndk
-endif
-
+    android.hardware.graphics.composer3-V5-ndk \
+    android.hardware.graphics.common-V7-ndk
+    
 include $(BUILD_SHARED_LIBRARY)
 
 include $(CLEAR_VARS)
